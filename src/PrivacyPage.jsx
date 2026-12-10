@@ -26,7 +26,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p style={{ ...font, fontSize: 14, fontWeight: 400, color: "rgba(245,241,235,0.68)", lineHeight: 1.8, margin: "22px auto 0" }}>
-            Effective September 11, 2026
+            Effective December 10, 2026
           </p>
         </div>
       </section>
@@ -70,6 +70,45 @@ export default function PrivacyPage() {
             </p>
             <p style={bodyStyle}>
               Some service providers may process or store information outside Canada, where it may be subject to the laws of the jurisdiction in which it is processed. We may also disclose information where reasonably necessary to comply with law, protect our legal rights, investigate misuse or security issues, or complete a business transaction involving the company, subject to applicable law.
+            </p>
+          </div>
+
+          <div style={sectionStyle}>
+            <h2 style={headingStyle}>AI Project Concierge</h2>
+            <p style={bodyStyle}>
+              Our AI Project Concierge uses Chatling to answer general questions about Accurate Designs and help visitors request project follow-up.
+            </p>
+            <p style={bodyStyle}>
+              When you send a message, its contents are transmitted to Chatling and processed by Chatling and its service providers, including AI model providers. Chat transcripts and submitted contact details are saved in Chatling and may be reviewed by Accurate Designs to understand and respond to your inquiry.
+            </p>
+            <p style={bodyStyle}>
+              Please avoid entering passwords, payment information, government identification, or other unnecessary sensitive personal information.
+            </p>
+          </div>
+
+          <div style={sectionStyle}>
+            <h2 style={headingStyle}>Contact Details and Follow-Up</h2>
+            <p style={bodyStyle}>
+              You can ask general questions without submitting the Lead Form. If you choose to request follow-up, the form collects your name and email address; a telephone number is optional.
+            </p>
+            <p style={bodyStyle}>
+              We use these details and the project information you provide to respond to your inquiry and discuss appropriate next steps. Consent to project follow-up is not consent to unrelated marketing.
+            </p>
+            <p style={bodyStyle}>
+              A completed lead submission may generate an email notification to Accurate Designs containing your contact details and a link to the conversation. Our configured notification does not include the full chat transcript. Submitting an inquiry does not confirm a consultation booking.
+            </p>
+          </div>
+
+          <div style={sectionStyle}>
+            <h2 style={headingStyle}>Storage, Retention, and Your Choices</h2>
+            <p style={bodyStyle}>
+              Information may be processed or stored outside Canada, as described in this policy. Our current Chatling configuration does not automatically delete conversations or contacts after a fixed period.
+            </p>
+            <p style={bodyStyle}>
+              You may contact <a href="mailto:blyver@accuratedesigns.ca" style={{ color: C.orange, textUnderlineOffset: 3 }}>blyver@accuratedesigns.ca</a> to ask about information associated with your inquiry, request access or correction, request deletion, or withdraw consent to follow-up. Requests are subject to applicable legal and record-keeping requirements.
+            </p>
+            <p style={bodyStyle}>
+              For information about Chatling’s practices, see <a href="https://chatling.ai/privacy-policy" style={{ color: C.orange, textUnderlineOffset: 3 }}>Chatling’s Privacy Policy</a>.
             </p>
           </div>
 
@@ -124,3 +163,4 @@ export default function PrivacyPage() {
     </>
   );
 }
+
