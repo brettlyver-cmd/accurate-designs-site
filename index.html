@@ -215,6 +215,58 @@ body:has(.privacy-consent) #chtl-chat-iframe {
 }
     </style>
 
+    <style>
+
+/* Brand badge on Chatling's existing accessible launcher; no replacement click handler. */
+body #chtl-open-chat-icon {
+  position: relative;
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  background: transparent url("/ad-concierge-badge.svg") center / 64px 64px no-repeat !important;
+  filter: drop-shadow(0 3px 7px rgba(0,0,0,.24));
+}
+body #chtl-open-chat-icon > * { display: none !important; }
+body #chtl-open-chat-icon:focus-visible {
+  outline: 2px solid #C96A2B !important;
+  outline-offset: 4px;
+  border-radius: 50% !important;
+}
+body #chtl-open-chat-icon::after {
+  content: "Ask about your project.";
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 116px);
+  padding: 11px 15px;
+  border-radius: 7px;
+  background: #1E1E1E;
+  color: #F5F1EB;
+  font: 400 13px/1.4 "Montserrat", sans-serif;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+body #chtl-open-chat-icon:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+@media (hover: hover) and (pointer: fine) {
+  body #chtl-open-chat-icon:hover::after {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+    </style>
+
     <script>window.chtlConfig = { chatbotId: "7732863981" };</script>
     <script async data-id="7732863981" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
   </body>
