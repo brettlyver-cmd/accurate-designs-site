@@ -232,6 +232,7 @@ const TEST = [
 function Nav({ page, go }) {
   const [sc, setSc] = useState(false);
   const [op, setOp] = useState(false);
+  const menuToggleRef = useRef(null);
 
   useEffect(() => {
     const h = () => setSc(window.scrollY > 50);
@@ -255,6 +256,14 @@ function Nav({ page, go }) {
 
   return (
     <nav
+      aria-label="Main navigation"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && op) {
+          event.preventDefault();
+          setOp(false);
+          menuToggleRef.current?.focus();
+        }
+      }}
       style={{
         position: "fixed",
         top: 0,
@@ -322,11 +331,22 @@ function Nav({ page, go }) {
           ))}
         </div>
 
-        <div className="mt" style={{ display: "none", cursor: "pointer", padding: 10, position: "relative", zIndex: 1002, flexShrink: 0 }} onClick={() => setOp(!op)}>
+        <button
+          ref={menuToggleRef}
+          type="button"
+          className="mt"
+          aria-label={op ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={op}
+          aria-controls="mobile-navigation-links"
+          style={{ display: "none", cursor: "pointer", padding: 10, position: "relative", zIndex: 1002, flexShrink: 0, background: "transparent", border: 0 }}
+          onClick={() => setOp((current) => !current)}
+        >
           {[0, 1, 2].map((i) => (
-            <div
+            <span
               key={i}
+              aria-hidden="true"
               style={{
+                display: "block",
                 width: 22,
                 height: 1.5,
                 background: "#FFFFFF",
@@ -338,12 +358,13 @@ function Nav({ page, go }) {
               }}
             />
           ))}
-        </div>
+        </button>
       </div>
 
       {op ? (
         <div
           className="mm"
+          id="mobile-navigation-links"
           style={{
             display: "none",
             background: "rgba(8,8,8,0.98)",
@@ -376,6 +397,13 @@ function Nav({ page, go }) {
       ) : null}
 
       <style>{`@media(max-width:860px){.dn{display:none!important}.nav-shell{position:relative!important;padding:0 20px!important;height:72px!important;width:100%!important;max-width:100vw!important;box-sizing:border-box!important;overflow:visible!important}.nav-logo{height:38px!important;max-width:calc(100vw - 96px)!important;width:auto!important}.mt{display:block!important;position:absolute!important;right:14px!important;top:12px!important;z-index:1003!important;box-sizing:border-box!important}.mm{display:block!important;position:fixed!important;top:72px!important;left:0!important;right:0!important;width:100vw!important;max-width:100vw!important;box-sizing:border-box!important;padding:20px 24px 28px!important;z-index:1001!important}}@media(max-width:640px){html,body,#root{max-width:100%!important;overflow-x:hidden!important}h1{font-size:32px!important}h2{font-size:26px!important}section{padding-left:24px!important;padding-right:24px!important;max-width:100vw!important;box-sizing:border-box!important}button{width:100%!important;max-width:100%!important;box-sizing:border-box!important;text-align:center}.home-hero{min-height:100svh!important;padding-top:80px!important}.home-hero-content{padding:0 0 56px!important}.home-hero-title{font-size:32px!important;line-height:1.08!important;margin-bottom:24px!important}.home-hero-copy{font-size:16px!important;line-height:1.65!important;max-width:360px!important}.contact-hero{padding-top:112px!important;padding-bottom:64px!important}}`}</style>
+      <style>{`
+        .mt:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        @media (max-width: 860px) {
+          .mt { width: 44px !important; height: 44px; }
+          .mm { max-height: calc(100svh - 72px); overflow-y: auto; }
+        }
+      `}</style>
     </nav>
   );
 }
