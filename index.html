@@ -185,94 +185,35 @@
 
     <!-- Accurate Designs Project Concierge pilot; public Lead Form remains disabled in Chatling. -->
     <style>
-/* Both analytics choices restore chat; neither choice is required to accept it. */
+/* Keep the chat clear of the analytics consent choices. */
 body:has(.privacy-consent) #chtl-chat-icon-container,
-body:has(.privacy-consent) #chtl-chat-iframe,
-body:has(.privacy-consent) #concierge-contact-option {
+body:has(.privacy-consent) #chtl-chat-iframe {
   display: none !important;
 }
 
-/* A real website link: works even when AI credits or the widget are unavailable. */
-#concierge-contact-option {
-  position: fixed;
-  right: 90px;
-  bottom: 20px;
-  max-width: calc(100% - 110px);
-  z-index: 2147483647;
-}
-#concierge-contact-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  box-sizing: border-box;
-  min-height: 55px;
-  padding: 10px 16px;
-  border: 1px solid #c96a2b;
-  border-radius: 28px;
-  background: #080808;
-  color: #fff;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
-  line-height: 1.4;
-  font-weight: 600;
-  text-decoration: none;
-  text-align: center;
-  box-shadow: 0 4px 18px #0003;
-}
-#concierge-contact-link:hover { background: #2f2b27; }
-#concierge-contact-link:focus-visible {
-  outline: 3px solid #c96a2b;
-  outline-offset: 3px;
-  box-shadow: 0 0 0 6px #fff;
-}
-
-/* Chatling's desktop breakpoint otherwise leaves a tiny message area on phones. */
+/* Preserve the phone rotation fix and use the full available screen. */
 @media (max-width: 640px), (orientation: landscape) and (max-height: 600px) {
-  body { --concierge-contact-space: calc(52px + env(safe-area-inset-bottom, 0px)); }
   body #chtl-chat-iframe.chtl-display-floating {
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
-    bottom: var(--concierge-contact-space) !important;
+    bottom: 0 !important;
     width: 100% !important;
     max-width: none !important;
-    height: calc(100vh - var(--concierge-contact-space)) !important;
-    height: calc(100dvh - var(--concierge-contact-space)) !important;
+    height: 100vh !important;
+    height: 100dvh !important;
     min-height: 0 !important;
-    max-height: calc(100vh - var(--concierge-contact-space)) !important;
-    max-height: calc(100dvh - var(--concierge-contact-space)) !important;
+    max-height: 100vh !important;
+    max-height: 100dvh !important;
     border-radius: 0 !important;
   }
 
-  /* The panel's own Minimize control remains available; avoid covering its input. */
+  /* Use the panel's own Minimize control without covering its input. */
   body:has(#chtl-close-chat-icon[aria-expanded="true"]) #chtl-chat-icon-container {
     visibility: hidden !important;
   }
-  /* Keep the independent contact route reachable below an open full-screen chat. */
-  body:has(#chtl-close-chat-icon[aria-expanded="true"]) #concierge-contact-option {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    max-width: none;
-    height: var(--concierge-contact-space);
-    box-sizing: border-box;
-    padding: 4px 12px calc(4px + env(safe-area-inset-bottom, 0px));
-    background: #f5f1eb;
-  }
-  body:has(#chtl-close-chat-icon[aria-expanded="true"]) #concierge-contact-link {
-    min-height: 44px;
-    height: 100%;
-    padding: 6px 12px;
-  }
 }
-
     </style>
-<div id="concierge-contact-option">
-  <a id="concierge-contact-link" href="/contact" target="_blank" rel="noopener" aria-label="Contact Accurate Designs (opens in a new tab)">
-    Contact Accurate Designs <span aria-hidden="true">↗</span>
-  </a>
-</div>
 
     <script>window.chtlConfig = { chatbotId: "7732863981" };</script>
     <script async data-id="7732863981" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
