@@ -2547,9 +2547,9 @@ function Footer({ go }) {
               Accurate Designs Inc.
               <br />
               <ContactLink type="Office" />
-              <br />
+              <br /><br />
               <ContactLink type="Phone" />
-              <br />
+              <br /><br />
               <ContactLink type="Email" />
             </div>
             <div className="footer-contact-note" style={{ ...sn, fontSize: 11, fontWeight: 400, color: "rgba(245,241,235,0.55)", marginTop: 18, lineHeight: 1.6, fontStyle: "italic" }}>
