@@ -1,3 +1,4 @@
+import ContactLink from "./ContactLink.jsx";
 const C = {
   black: "#080808",
   smoke: "#3A3632",
@@ -155,7 +156,7 @@ export default function PrivacyPage() {
               Privacy inquiries, access requests, or concerns may be directed to Brett Lyver, Founder + Principal, Accurate Designs Inc.
             </p>
             <p style={{ ...bodyStyle, whiteSpace: "pre-line", marginBottom: 0 }}>
-              blyver@accuratedesigns.ca{"\n"}416-768-1290{"\n"}1215 Queensway E, Unit 56{"\n"}Mississauga, ON L4Y 0G4
+              <ContactLink type="Email" />{"\n"}<ContactLink type="Phone" />{"\n"}<ContactLink type="Office" />
             </p>
           </div>
         </div>

@@ -1,3 +1,6 @@
+import { watchLineEndings } from "./lineEndings.js";
+import { contacts } from "./contacts.js";
+import ContactLink from "./ContactLink.jsx";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import PrivacyPage from "./PrivacyPage.jsx";
 import CookieConsent, { SETTINGS_EVENT } from "./CookieConsent.jsx";
@@ -53,9 +56,6 @@ const C = {
 };
 const sf = { fontFamily: "'Montserrat',sans-serif" };
 const sn = { fontFamily: "'Montserrat',sans-serif", fontWeight: 400 };
-const CONTACT_EMAIL = "blyver@accuratedesigns.ca";
-const CONTACT_PHONE = "416-768-1290";
-const OFFICE_ADDRESS = "1215 Queensway E, Unit 56\nMississauga, ON L4Y 0G4";
 
 function useFI() {
   const r = useRef(null);
@@ -2333,7 +2333,7 @@ function ContactPage() {
           </F>
           <F delay={0.1}>
             <Bd light max={620} style={{ margin: "0 auto", textAlign: "center", lineHeight: 1.8 }}>
-              A focused conversation about your project, your goals, <span className="desktop-newline">and the right path forward.</span>
+              We’ll discuss your project, your goals and the next steps.
               <br />
               We typically work on projects starting at $500K+ construction budgets.
               <br />
@@ -2449,9 +2449,9 @@ function ContactPage() {
             <div style={{ background: C.cream, padding: "40px 36px", marginBottom: 32, border: `1px solid ${C.faint}` }}>
               <h3 style={{ ...sf, fontSize: 20, fontWeight: 400, color: C.black, marginBottom: 20 }}>What Happens Next</h3>
               {[
-                "We review your inquiry and assess fit.",
-                "We follow up within one business day to schedule a call.",
-                "You leave the call with clear next steps and a recommended path forward.",
+                "We review your project and consider how we can help.",
+                "We contact you within one business day to arrange a call.",
+                "We discuss your goals and recommend the next steps.",
               ].map((s, i) => (
                 <div key={i} style={{ display: "flex", gap: 16, marginBottom: 14, alignItems: "flex-start" }}>
                   <div style={{ ...sn, fontSize: 11, fontWeight: 500, color: C.orange, minWidth: 18, paddingTop: 2 }}>{i + 1}.</div>
@@ -2460,17 +2460,17 @@ function ContactPage() {
               ))}
             </div>
             <div style={{ borderTop: `1px solid ${C.faint}`, paddingTop: 32, marginTop: 24, marginBottom: 32, textAlign: "center" }}>
-              {[{ l: "Email", v: CONTACT_EMAIL }, { l: "Phone", v: CONTACT_PHONE }, { l: "Office", v: OFFICE_ADDRESS }].map((c, i) => (
+              {Object.keys(contacts).map((type, i) => (
                 <div key={i} style={{ marginBottom: 32 }}>
-                  <div style={{ ...sn, fontSize: 9.5, fontWeight: 500, letterSpacing: 2.5, textTransform: "uppercase", color: C.text, marginBottom: 5 }}>{c.l}</div>
-                  <div style={{ ...sn, fontSize: 14, fontWeight: 400, color: C.black, whiteSpace: "pre-line", lineHeight: 1.6 }}>{c.v}</div>
+                  <div style={{ ...sn, fontSize: 9.5, fontWeight: 500, letterSpacing: 2.5, textTransform: "uppercase", color: C.text, marginBottom: 5 }}>{type}</div>
+                  <div style={{ ...sn, fontSize: 14, fontWeight: 400, color: C.black, whiteSpace: "pre-line", lineHeight: 1.6 }}><ContactLink type={type} /></div>
                 </div>
               ))}
             </div>
             <div style={{ borderTop: `1px solid ${C.faint}`, paddingTop: 28 }}>
               <div style={{ ...sn, fontSize: 9.5, fontWeight: 500, letterSpacing: 2.5, textTransform: "uppercase", color: C.text, marginBottom: 10 }}>Service Area</div>
               <p style={{ ...sn, fontSize: 15, fontWeight: 400, lineHeight: 1.75, color: C.text }}>
-                Greater Toronto Area including Milton, Oakville, Burlington, Mississauga, and Toronto. Muskoka, Niagara, and extended regions considered case-by-case.
+                We serve the GTA, including Milton, Oakville, Burlington, Mississauga and Toronto. We review projects in Muskoka, Niagara and other areas individually.
               </p>
             </div>
           </div>
@@ -2501,7 +2501,7 @@ function Footer({ go }) {
               <span style={{ ...sn, fontSize: 9, fontWeight: 400, letterSpacing: 4, color: "rgba(245,241,235,0.62)", textTransform: "uppercase" }}></span>
             </div>
             <p className="footer-brand-copy" style={{ ...sn, fontSize: 12, fontWeight: 400, color: "rgba(245,241,235,0.72)", lineHeight: 1.75, maxWidth: 220 }}>
-              Construction-aware residential design since 2000.
+              Construction-aware residential design for homeowners since 2000.
             </p>
           </div>
           <div>
@@ -2546,14 +2546,14 @@ function Footer({ go }) {
             <div className="footer-address" style={{ ...sn, fontSize: 12, fontWeight: 400, color: "rgba(245,241,235,0.72)", lineHeight: 1.8 }}>
               Accurate Designs Inc.
               <br />
-              1215 Queensway E, Unit 56
-              <br />
-              Mississauga, ON L4Y 0G4
-              <br />
-              {CONTACT_PHONE}
+              <ContactLink type="Office" />
+              <br /><br />
+              <ContactLink type="Phone" />
+              <br /><br />
+              <ContactLink type="Email" />
             </div>
-            <div style={{ ...sn, fontSize: 11, fontWeight: 400, color: "rgba(245,241,235,0.55)", marginTop: 18, lineHeight: 1.6, fontStyle: "italic" }}>
-              Consultations · Feasibility · Owner Representation
+            <div className="footer-contact-note" style={{ ...sn, fontSize: 11, fontWeight: 400, color: "rgba(245,241,235,0.55)", marginTop: 18, lineHeight: 1.6, fontStyle: "italic" }}>
+              Project consultations, feasibility studies and owner representation
             </div>
           </div>
         </div>
@@ -2605,6 +2605,8 @@ export default function App({ initialPath } = {}) {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
+
+  useEffect(() => watchLineEndings(), [page]);
 
   const pages = {
     home: <HomePage go={go} />,
