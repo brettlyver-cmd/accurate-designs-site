@@ -112,3 +112,25 @@ code {
     white-space: normal;
   }
 }
+
+/* Keep intentional contact lines together and visibly interactive. */
+.contact-link {
+  color: inherit;
+  white-space: pre-line;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+  text-underline-offset: .23em;
+  overflow-wrap: anywhere;
+}
+.contact-link:hover { text-decoration-thickness: 2px; }
+.contact-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+:where(main, footer) :is(p, h1, h2, h3, h4, blockquote, li, .footer-contact-note) {
+  text-wrap: pretty;
+  text-wrap: balance;
+  hyphens: manual;
+}
+main :is(p, li, blockquote)[style*="--copy-inset"], footer :is(p, .footer-contact-note)[style*="--copy-inset"] {
+  box-sizing: border-box;
+  padding-inline: var(--copy-inset);
+}
