@@ -2333,7 +2333,7 @@ function ContactPage() {
           </F>
           <F delay={0.1}>
             <Bd light max={620} style={{ margin: "0 auto", textAlign: "center", lineHeight: 1.8 }}>
-              A focused conversation about your project, your goals, <span className="desktop-newline">and the right path forward.</span>
+              We’ll discuss your project, your goals and the next steps.
               <br />
               We typically work on projects starting at $500K+ construction budgets.
               <br />
@@ -2470,7 +2470,7 @@ function ContactPage() {
             <div style={{ borderTop: `1px solid ${C.faint}`, paddingTop: 28 }}>
               <div style={{ ...sn, fontSize: 9.5, fontWeight: 500, letterSpacing: 2.5, textTransform: "uppercase", color: C.text, marginBottom: 10 }}>Service Area</div>
               <p style={{ ...sn, fontSize: 15, fontWeight: 400, lineHeight: 1.75, color: C.text }}>
-                We serve the Greater Toronto Area, including Milton, Oakville, Burlington, Mississauga and Toronto. We consider projects in Muskoka, Niagara and other regions individually.
+                We serve the GTA, including Milton, Oakville, Burlington, Mississauga and Toronto. We review projects in Muskoka, Niagara and other areas individually.
               </p>
             </div>
           </div>
@@ -2501,7 +2501,7 @@ function Footer({ go }) {
               <span style={{ ...sn, fontSize: 9, fontWeight: 400, letterSpacing: 4, color: "rgba(245,241,235,0.62)", textTransform: "uppercase" }}></span>
             </div>
             <p className="footer-brand-copy" style={{ ...sn, fontSize: 12, fontWeight: 400, color: "rgba(245,241,235,0.72)", lineHeight: 1.75, maxWidth: 220 }}>
-              Construction-aware residential design since 2000.
+              Construction-aware residential design for homeowners since 2000.
             </p>
           </div>
           <div>
@@ -2553,7 +2553,7 @@ function Footer({ go }) {
               <ContactLink type="Email" />
             </div>
             <div className="footer-contact-note" style={{ ...sn, fontSize: 11, fontWeight: 400, color: "rgba(245,241,235,0.55)", marginTop: 18, lineHeight: 1.6, fontStyle: "italic" }}>
-              Consultations, feasibility and owner representation
+              Project consultations, feasibility studies and owner representation
             </div>
           </div>
         </div>
