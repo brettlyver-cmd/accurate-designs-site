@@ -2333,17 +2333,16 @@ function ContactPage() {
           </F>
           <F delay={0.1}>
             <Bd light max={620} style={{ margin: "0 auto", textAlign: "center", lineHeight: 1.8 }}>
-              We’ll discuss your project, your goals and the next steps.
-              <br />
-              We typically work on projects starting at $500K+ construction budgets.
-              <br />
-              <br />
-              No cost. No obligation. Just clarity.
-              <br />
-              <br />
-              If we’re not the right fit, we’ll be direct about it.
-              <br /><br />
-              Most successful projects begin with clarity before construction starts.
+              In a free 20-minute phone call, we’ll discuss your property, your goals and the design or permit questions worth answering first.
+            </Bd>
+            <div style={{ textAlign: "center", marginTop: 28 }}>
+              <a href="https://api.leadconnectorhq.com/widget/booking/HV1m0eadZVloNBPe3LHt"
+                style={{ ...sn, display: "inline-block", background: "#F3EFE8", color: "#21211F", padding: "16px 24px", fontWeight: 600, fontSize: 15, lineHeight: 1.5, textDecoration: "none", textWrap: "balance" }}>
+                Choose a consultation time
+              </a>
+            </div>
+            <Bd light max={560} style={{ margin: "20px auto 0", textAlign: "center", textWrap: "balance" }}>
+              Prefer to start by email? Tell us about your project in the form below.
             </Bd>
           </F>
         </div>
